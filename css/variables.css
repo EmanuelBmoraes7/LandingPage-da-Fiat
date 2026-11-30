@@ -1,0 +1,96 @@
+/* ==========================================================================
+   variables.css — Design tokens
+   Single source of truth for colors, typography, spacing, and motion.
+   ========================================================================== */
+
+:root {
+  /* ---- COLORS ---- */
+  /* Brand */
+  --color-fiat-red: #e10600;
+  --color-fiat-red-bright: #ff1f1a;
+  --color-fiat-red-dark: #b50500;
+
+  /* Neutrals */
+  --color-bg: #0a0a0a;
+  --color-bg-elevated: #141414;
+  --color-bg-soft: #1c1c1c;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+
+  --color-text: #f5f5f4;
+  --color-text-muted: rgba(245, 245, 244, 0.65);
+  --color-text-dim: rgba(245, 245, 244, 0.45);
+
+  /* Semantic */
+  --color-accent: var(--color-fiat-red-bright);
+  --color-accent-hover: var(--color-fiat-red);
+  --color-success: #22c55e;
+  --color-error: #ef4444;
+
+  /* ---- TYPOGRAPHY ---- */
+  --font-display: 'Bebas Neue', 'Impact', sans-serif;
+  --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Space Mono', 'Courier New', monospace;
+
+  /* Fluid type scale (min/preferred/max) */
+  --fs-xs: clamp(0.75rem, 0.7rem + 0.2vw, 0.8rem);
+  --fs-sm: clamp(0.85rem, 0.8rem + 0.25vw, 0.95rem);
+  --fs-base: clamp(0.95rem, 0.9rem + 0.3vw, 1.05rem);
+  --fs-lg: clamp(1.05rem, 1rem + 0.4vw, 1.2rem);
+  --fs-xl: clamp(1.25rem, 1.15rem + 0.6vw, 1.5rem);
+  --fs-2xl: clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem);
+  --fs-3xl: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+  --fs-4xl: clamp(3rem, 2.2rem + 4vw, 5rem);
+  --fs-display: clamp(3rem, 2rem + 7vw, 7.5rem);
+
+  /* Tracking */
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.05em;
+  --tracking-widest: 0.18em;
+
+  /* ---- SPACING (8px scale) ---- */
+  --space-1: 0.25rem;   /* 4 */
+  --space-2: 0.5rem;    /* 8 */
+  --space-3: 0.75rem;   /* 12 */
+  --space-4: 1rem;      /* 16 */
+  --space-5: 1.5rem;    /* 24 */
+  --space-6: 2rem;      /* 32 */
+  --space-7: 3rem;      /* 48 */
+  --space-8: 4rem;      /* 64 */
+  --space-9: 6rem;      /* 96 */
+  --space-10: 8rem;     /* 128 */
+
+  /* ---- LAYOUT ---- */
+  --container-max: 1400px;
+  --container-px: clamp(1.25rem, 4vw, 3rem);
+  --section-py: clamp(4rem, 8vw, 8rem);
+  --header-height: 76px;
+
+  /* ---- RADII ---- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* ---- SHADOWS ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 40px rgba(225, 6, 0, 0.25);
+
+  /* ---- MOTION ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 600ms;
+  --dur-slower: 1000ms;
+
+  /* ---- Z-INDEX ---- */
+  --z-header: 50;
+  --z-nav-mobile: 100;
+  --z-overlay: 200;
+}

@@ -1,0 +1,252 @@
+/* ==========================================================================
+   responsive.css — All breakpoints in one place
+   Breakpoints:
+     - <= 1024px : tablet landscape and below (collapses sidebars)
+     - <= 768px  : tablet portrait and below (mobile nav)
+     - <= 640px  : mobile
+     - <= 380px  : small mobile (iPhone SE etc.)
+   ========================================================================== */
+
+/* ---------- TABLET LANDSCAPE (<= 1024px) ---------- */
+@media (max-width: 1024px) {
+  /* Hero stats wrap */
+  .hero-stats {
+    flex-wrap: wrap;
+    gap: var(--space-5);
+  }
+
+  /* Section header: stack on tablet */
+  .section-header-flex {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  /* Models grid: 2 columns */
+  .models-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .model-card.featured {
+    grid-column: span 2;
+    grid-row: auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Services: 2 columns */
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* About: stack */
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+
+  /* Contact: stack */
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+
+  /* Footer: 2 columns */
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- TABLET PORTRAIT (<= 768px) ---------- */
+@media (max-width: 768px) {
+  /* Switch to mobile nav */
+  .nav-desktop,
+  .btn-cta-desktop {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  /* Hero scroll indicator: hide */
+  .hero-scroll {
+    display: none;
+  }
+
+  /* Hero stats: 2 columns */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+}
+
+/* ---------- MOBILE (<= 640px) ---------- */
+@media (max-width: 640px) {
+  /* Models grid → carousel horizontal com scroll-snap (UX premium) */
+  .models-grid {
+    display: flex;
+    grid-template-columns: none;
+    gap: var(--space-4);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--container-px);
+    margin: 0 calc(var(--container-px) * -1);
+    padding: var(--space-2) var(--container-px) var(--space-5);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .models-grid::-webkit-scrollbar { display: none; }
+
+  .model-card {
+    flex: 0 0 calc(85vw - var(--space-4));
+    max-width: 360px;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .model-card.featured {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 calc(85vw - var(--space-4));
+  }
+
+  .models-grid::after {
+    content: '';
+    flex: 0 0 var(--space-3);
+  }
+
+  .models-swipe-hint {
+    display: flex;
+  }
+
+  /* Services: 1 column (mantém) */
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* About stats: still 2 cols but smaller */
+  .about-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat-block {
+    min-height: 110px;
+    padding: var(--space-4);
+  }
+
+  /* About image: proporção mais alta no mobile */
+  .about-image {
+    aspect-ratio: 16 / 10;
+  }
+
+  .about-image-caption {
+    left: var(--space-4);
+    bottom: var(--space-4);
+  }
+
+  /* Footer: 1 column */
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  /* Hero adjustments */
+  .hero {
+    padding-bottom: calc(var(--space-7) + env(safe-area-inset-bottom, 0px));
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 13vw, 4.5rem);
+    line-height: 0.92;
+  }
+
+  .hero-lead {
+    font-size: var(--fs-base);
+  }
+
+  /* Model card footer: keep horizontal but reduce price size */
+  .model-price-value {
+    font-size: 1.25rem;
+  }
+
+  .model-footer {
+    gap: var(--space-2);
+  }
+
+  /* "Ver detalhes ↗" hint sempre visível no mobile (não há hover) */
+  .model-card::after {
+    opacity: 0.9;
+    transform: translateY(0);
+  }
+
+  /* Logo subtext: hide on very small */
+  .logo-sub {
+    display: none;
+  }
+
+  /* About pillars: stack inside item */
+  .about-pillars li {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  /* Contact form: less padding */
+  .contact-form {
+    padding: var(--space-5);
+  }
+
+  /* Section spacing tighter */
+  .section {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+
+  /* Footer bottom: stack */
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ---------- SMALL MOBILE (<= 380px) ---------- */
+@media (max-width: 380px) {
+  .hero-title {
+    font-size: clamp(2.1rem, 11vw, 3.5rem);
+  }
+
+  .hero-stat dd {
+    font-size: var(--fs-xl);
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .nav-mobile-link {
+    font-size: 1.75rem;
+  }
+}
+
+/* ---------- HOVER-CAPABLE DEVICES ONLY ---------- */
+@media (hover: none) {
+  /* Disable hover effects on touch devices to avoid sticky states */
+  .nav-link::after {
+    display: none;
+  }
+}

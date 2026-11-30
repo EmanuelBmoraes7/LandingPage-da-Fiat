@@ -1,0 +1,81 @@
+/* ==========================================================================
+   animations.css — Reveal animations, keyframes, scroll-triggered effects
+   ========================================================================== */
+
+/* ---------- Reveal (used with IntersectionObserver in JS) ---------- */
+.reveal,
+.reveal-line {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible,
+.reveal-line.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Reveal-line specifically: clip mask effect on hero title */
+.hero-title .reveal-line {
+  display: block;
+  overflow: hidden;
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.hero-title .reveal-line::before {
+  content: attr(data-text);
+}
+
+/* For hero title, we animate the inner content via pseudo or directly */
+.hero-title .reveal-line {
+  position: relative;
+}
+
+/* Use a clip-path approach for cinematic reveal */
+.hero-title .reveal-line {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.hero-title .reveal-line.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ---------- Fade-in (lighter version) ---------- */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn var(--dur-slow) var(--ease-out) forwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* ---------- Stagger helper ---------- */
+.stagger > * {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.stagger.is-visible > * {
+  animation: staggerIn var(--dur-slow) var(--ease-out) forwards;
+}
+
+.stagger.is-visible > *:nth-child(1) { animation-delay: 0ms; }
+.stagger.is-visible > *:nth-child(2) { animation-delay: 80ms; }
+.stagger.is-visible > *:nth-child(3) { animation-delay: 160ms; }
+.stagger.is-visible > *:nth-child(4) { animation-delay: 240ms; }
+.stagger.is-visible > *:nth-child(5) { animation-delay: 320ms; }
+.stagger.is-visible > *:nth-child(6) { animation-delay: 400ms; }
+.stagger.is-visible > *:nth-child(7) { animation-delay: 480ms; }
+
+@keyframes staggerIn {
+  to { opacity: 1; transform: translateY(0); }
+}
